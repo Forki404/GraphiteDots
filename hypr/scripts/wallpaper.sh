@@ -1,24 +1,28 @@
 #!/usr/bin/env bash
 
 WALLPAPER_DIR="/home/mikhail/Изображения/Wallpapers"
+THEME="$HOME/.config/rofi/wallpaper.rasi"
 
-mapfile -t wallpapers < <(
-    find "$WALLPAPER_DIR" -type f \
-        \( -iname '*.png' -o \
-           -iname '*.jpg' -o \
-           -iname '*.jpeg' -o \
-           -iname '*.webp' -o \
-           -iname '*.gif' \) \
-        -printf '%P\n' | sort
-)
+selected=$(
+    while IFS= read -r -d '' file; do
+        name="${file#"$WALLPAPER_DIR"/}"
 
-if ((${#wallpapers[@]} == 0)); then
-    notify-send "Wallpapers" "No wallpapers found"
-    exit 1
-fi
+        printf '%s\0icon\x1f%s\n' "$name" "$file"
 
-selected=$(printf '%s\n' "${wallpapers[@]}" |
-    wofi --dmenu --prompt "Select wallpaper")
+    done < <(
+        find "$WALLPAPER_DIR" -type f \
+            \( -iname '*.png' \
+            -o -iname '*.jpg' \
+            -o -iname '*.jpeg' \
+            -o -iname '*.webp' \) \
+            -print0 | sort -z
+    ) |
+    rofi -dmenu \
+        -i \
+        -show-icons \
+        -p "Wallpapers" \
+        -theme "$THEME"
+) || exit 0
 
 [[ -z "$selected" ]] && exit 0
 
