@@ -62,6 +62,7 @@ hl.on("hyprland.start", function ()
 	-- hl.exec_cmd("gsettings set org.gnome.desktop.interface color-scheme prefer-dark")
 	-- hl.exec_cmd("gsettings set org.gnome.desktop.interface gtk-theme Adwaita-dark")
 	hl.exec_cmd("sleep 10 && AmneziaVPN")
+	hl.exec_cmd("awww-daemon")
 end)
 
 -------------------------------
@@ -309,7 +310,7 @@ hl.bind("SUPER + M", hl.dsp.exec_cmd("bash ~/.config/waybar/scripts/power-menu.s
 hl.bind("SUPER +L", function()
 	hl.exec_cmd("hyprlock")
 end)
-
+hl.bind("SUPER + W", hl.dsp.exec_cmd("bash ~/.config/hypr/scripts/wallpaper.sh"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + Z", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
