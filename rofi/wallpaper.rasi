@@ -1,0 +1,76 @@
+* {
+    font: "JetBrainsMono Nerd Font 11";
+    background-color: #191925;
+    text-color: #e6e6f0;
+}
+
+window {
+    width: 76%;
+    padding: 16px;
+    border: 2px;
+    border-color: #33ccff;
+    border-radius: 14px;
+    background-color: #191925;
+}
+
+mainbox {
+    children: [ inputbar, listview ];
+    spacing: 12px;
+}
+
+inputbar {
+    children: [ prompt, entry ];
+    padding: 10px;
+    spacing: 8px;
+    background-color: #242436;
+    border-radius: 8px;
+}
+
+prompt {
+    text-color: #33ccff;
+}
+
+entry {
+    placeholder: "Search wallpapers...";
+}
+
+listview {
+    columns: 4;
+    lines: 3;
+    flow: horizontal;
+    fixed-columns: true;
+    spacing: 10px;
+    scrollbar: false;
+}
+
+element {
+    orientation: vertical;
+    children: [ element-icon, element-text ];
+    padding: 7px;
+    border: 2px;
+    border-color: transparent;
+    border-radius: 10px;
+    background-color: #242436;
+    spacing: 5px;
+}
+
+element-icon {
+    size: 9em;
+    horizontal-align: 0.5;
+    vertical-align: 0.5;
+}
+
+element-text {
+    horizontal-align: 0.5;
+    vertical-align: 0.5;
+    padding: 4px;
+}
+
+element selected {
+    border-color: #33ccff;
+    background-color: #303044;
+}
+
+element-text selected {
+    text-color: #33ccff;
+}
